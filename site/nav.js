@@ -51,6 +51,7 @@ window.topTiers = function (teamCount) {
     leagues: { overall: 'index.html',      second: 'second_chance.html',            mini: 'mini_league.html' },
     gwstats: { overall: 'weekly_stats.html', second: 'weekly_stats.html?league=second', mini: 'mini_league_weekly_stats.html' },
     badges:  { overall: 'badges.html',       second: 'badges.html?league=second',       mini: 'badges.html?league=mini' },
+    cups:    { overall: 'cups.html',         second: 'cups.html?league=second',         mini: 'cups.html?league=mini' },
   };
   const playersHref = 'players.html' + (league === 'mini' ? '?from=mini_league' : '');
   const inStats = cfg.page === 'gwstats' || cfg.page === 'players' || cfg.page === 'badges';
@@ -75,13 +76,13 @@ window.topTiers = function (teamCount) {
     '</div>';
 
   // League pills live INSIDE the sticky header so they stay put while scrolling.
-  if (cfg.page === 'leagues' || inStats) {
+  if (cfg.page === 'leagues' || cfg.page === 'cups' || inStats) {
     const bar = document.createElement('div');
     bar.className = 'league-bar';
     let html = '';
     // League choice first (Overall | 2nd Chance | mini), matching the league tables;
     // the Stats sub-choice (Gameweek | Player stats) sits underneath it.
-    if (cfg.page === 'leagues' || cfg.page === 'gwstats' || cfg.page === 'badges') {
+    if (cfg.page === 'leagues' || cfg.page === 'gwstats' || cfg.page === 'badges' || cfg.page === 'cups') {
       const href = LEAGUE_HREF[cfg.page];
       const pills = [
         { id: 'overall', label: 'Overall' },
