@@ -2,7 +2,7 @@
 tasks/enrol_second_chance.py — Build the 2nd Chance entry list.
 ================================================================
 Idempotent and cheap; safe to run on a schedule. Writes only to
-`second_chance_entries` (see Backend/sql/second_chance.sql) — it never touches
+`second_chance_entries` (see docs/sql/second_chance.sql) — it never touches
 gw_scores / teams, so it cannot affect the main game or the live loop.
 
 Two sources, in this order:
