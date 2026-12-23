@@ -1,0 +1,17 @@
+# Supabase credentials — never commit
+.env
+
+# Local / personal
+notes.txt
+.claude/settings.local.json
+
+# Weekly snapshots hold manager names; they live in the private backups repo
+snapshots/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cloudflare local state
+.wrangler/

@@ -1,0 +1,54 @@
+name: 2nd Chance
+
+# Two jobs for the 2nd Chance competition. Neither touches the live scheduler
+# loop (live.yml), so the main game's cost and cadence are unchanged.
+#
+#   enrol : builds second_chance_entries (Backend/tasks/enrol_second_chance.py).
+#           Freezes the auto-enrol list at the GW20 deadline and stops taking
+#           late joiners, which stay open all season.
+#   score : scores the 2nd Chance teams that have no main-game rows
+#           (Backend/tasks/score_second_chance.py). Self-gating: it exits in a
+#           few seconds when there is nothing to do, and in steady state makes
+#           no per-team FPL API calls.
+
+# Triggered by cron-job.org (workflow_dispatch), NOT by a GitHub `schedule:` —
+# GitHub drops scheduled runs under load (see live.yml). cron-job.org job:
+# every 5 min during match windows, every 30-60 min otherwise (see README §5).
+# The task recomputes from scratch, so a missed run costs freshness only.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: anti-fpl-second-chance
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Enrol (entries table)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        working-directory: Backend
+        run: python run_task.py enrol_second_chance
+
+      - name: Score 2nd Chance teams
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        working-directory: Backend
+        run: python run_task.py score_second_chance

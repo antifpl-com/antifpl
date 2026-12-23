@@ -1,0 +1,19 @@
+# excluded_teams.txt — manually excluded FPL team IDs.
+#
+# Honoured by:
+#   - tasks/score_new_team.py  (a listed team is never marked eligible, so it
+#                               cannot resurrect itself on a later run)
+#   - tasks/purge_teams.py     (default input list)
+#
+# The started_event == 1 gate catches teams created after the season began.
+# This file is for the ones you have to recognise by eye — entries that are
+# not genuinely playing Anti FPL.
+#
+# Format: one team_id per line. Everything after a '#' is a comment.
+# Keep comments to a reason only: no team names, people's names or links.
+# Generate candidates with:  python run_task.py audit_teams --league <id>
+#
+# Example:
+# 1234567   # not genuinely playing anti
+48614   # not genuinely playing anti
+82187   # not genuinely playing anti, purged 2026-11-29

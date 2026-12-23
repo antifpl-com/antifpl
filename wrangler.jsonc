@@ -1,0 +1,6 @@
+{
+  "name": "antifpl",
+  "compatibility_date": "2026-12-23",
+  // Only the site/ folder is published. Backend/, .github/ and this file are never served.
+  "assets": { "directory": "./site" }
+}
